@@ -1,5 +1,6 @@
 /* Practical launch rotation. No sample taps are presented as current. */
-.cm-rotation-pending { display: grid; gap: 18px; align-content: start; padding: clamp(20px,3vw,36px); border: 2px solid currentColor; }
+/* Dashed, because the list is not settled yet. */
+.cm-rotation-pending { display: grid; gap: var(--cm-space-4); align-content: start; justify-items: start; padding: var(--cm-space-5); border: var(--cm-rule) dashed var(--cm-ink); }
 .cm-rotation-pending__eyebrow { font: 700 12px/1.6 var(--font-cm-mono); letter-spacing: .04em; }
 .cm-rotation-pending h3 { margin: 0; font-variation-settings: "wdth" 95; letter-spacing: -.015em; }
 .cm-rotation-pending p { max-width: 650px; font-size: clamp(16px,1.6vw,20px); line-height: 1.5; margin: 0; }

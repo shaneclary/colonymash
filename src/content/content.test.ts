@@ -1,20 +1,63 @@
 // Guards on the content files: the mistakes that are easy to make when editing them by hand.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { flavorWheel } from "../lib/flavors.ts";
 import { dayOrder } from "../lib/status.ts";
 import { amenities } from "./amenities.ts";
 import { booking } from "./booking.ts";
-import { allBeers, allSeltzers, drinks, drinksOnTap, findDrink, formatAbv, seltzersPouring } from "./drinks.ts";
+import { allBeers, allSeltzers, drinks, drinksOnTap, findDrink, formatAbv, rotationPending, seltzersPouring } from "./drinks.ts";
+import { home } from "./home.ts";
 import { hoursExceptions, weeklyHours } from "./hours.ts";
 import { notice } from "./notice.ts";
+import { pages, roomLine } from "./pages.ts";
 import { photoList } from "./photos.ts";
 import { questions } from "./questions.ts";
 import { nav, routes, site } from "./site.ts";
 
 const questionIds = new Set<string>(questions.map((question) => question.id));
 const publicFile = (path: string) => new URL(`../../public${path}`, import.meta.url);
+
+/** Every string in a block of copy. A line that takes a number is called with one. */
+function linesOf(copy: unknown): string[] {
+  if (typeof copy === "string") return [copy];
+  if (typeof copy === "function") return linesOf(copy(12));
+  if (copy && typeof copy === "object") return Object.values(copy).flatMap(linesOf);
+  return [];
+}
+
+test("the stylesheets only point at brand files and fonts that are in public/", () => {
+  const sheets = ["tokens.css", "components.css", "site.css"].map((name) => readFileSync(new URL(`../app/${name}`, import.meta.url), "utf8"));
+  const paths = sheets.flatMap((css) => [...css.matchAll(/url\("(\/[^"]+)"\)/g)].map((match) => match[1]));
+  for (const wanted of ["/images/mark-lockup.svg", "/images/mark-skull.svg", "/images/marble-01-dark.webp", "/images/marble-01-light.webp"]) {
+    assert.ok(paths.includes(wanted), `${wanted} is missing from the stylesheets`);
+  }
+  for (const path of paths) assert.ok(existsSync(publicFile(path)), `${path} is not in public/`);
+});
+
+// Two things measured in Safari's engine (WebKit) on the brand build. Each one cost the page its mark or left it loading.
+test("no stylesheet keeps a url() in a custom property: in Safari the mark then fails to paint on some pages", () => {
+  for (const name of ["components.css", "site.css"]) {
+    const css = readFileSync(new URL(`../app/${name}`, import.meta.url), "utf8");
+    assert.doesNotMatch(css, /--[\w-]+\s*:\s*url\(/, `${name} holds a url() in a variable`);
+  }
+});
+
+test("only one font is preloaded: with two, Safari never finishes its font loading on later pages", () => {
+  const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const preloads = layout.match(/<link rel="preload"[^>]*as="font"/g) ?? [];
+  assert.equal(preloads.length, 1);
+});
+
+test("page copy keeps the voice: no exclamation marks, no \"craft\", nothing long", () => {
+  const lines = [...linesOf(home), ...linesOf(pages), ...linesOf(rotationPending), roomLine];
+  assert.ok(lines.length > 20);
+  for (const line of lines) {
+    assert.doesNotMatch(line, /!/, line);
+    assert.doesNotMatch(line, /\b(hand)?craft(ed)?\b/i, line);
+    assert.ok(line.length <= 100, `too long for this site: ${line}`);
+  }
+});
 
 test("every drink has its own web address", () => {
   const slugs = drinks.map((drink) => drink.slug);

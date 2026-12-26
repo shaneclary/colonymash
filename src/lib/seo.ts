@@ -4,6 +4,17 @@ import { site } from "@/content/site";
 import { dayOrder, type DayKey } from "@/lib/status";
 
 /**
+ * The picture a pasted link shows: src/app/opengraph-image.png. It is named here as well as by its file name
+ * because a page that sets its own Open Graph title would otherwise drop the picture it inherits.
+ */
+const shareImage = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: `The ${site.fullName} skull and wheat mark on a black label, on black-and-white marble, over a stripe of seltzer colors.`,
+};
+
+/**
  * Page metadata with a canonical URL and the right robots setting.
  * A page is indexable only when the whole site is (NEXT_PUBLIC_INDEXABLE=true)
  * and the page itself is meant to be found (index !== false).
@@ -29,10 +40,13 @@ export function pageMeta(input: {
       siteName: site.fullName,
       type: "website",
       locale: "en_US",
+      images: [shareImage],
     },
-    twitter: { card: "summary", title: input.title, description: input.description },
+    // Large card: the share image is the can, and it should be seen whole.
+    twitter: { card: "summary_large_image", title: input.title, description: input.description, images: [shareImage] },
   };
 }
+
 
 const schemaDay: Record<DayKey, string> = {
   mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday",

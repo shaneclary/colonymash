@@ -54,19 +54,45 @@ export default async function DrinkPage({ params }: { params: Promise<Params> })
 
   return (
     <>
-      <section className={`cm-section cm-root cm-drinkhead${headClass(drink)}`}>
-        <div className="cm-wrap cm-stack cm-stack--lg cm-stack--fill">
-          <div className="cm-section__head">
-            <span className="cm-label">{isSeltzer ? "Hard seltzer" : drink.style || "Beer"}</span>
+      {isSeltzer ? (
+        // A seltzer is headed in its color, flat, with the print from the glass beside its name.
+        <section className={`cm-section cm-root cm-drinkhead${headClass(drink)}`}>
+          <div className="cm-wrap cm-drinkhead__row">
+            <div className="cm-stack cm-stack--lg cm-stack--fill">
+              <div className="cm-section__head">
+                <span className="cm-label">Hard seltzer</span>
+                <span className="cm-mini cm-small">
+                  <span className={`cm-dot${pouring ? " cm-dot--full" : ""}`} aria-hidden="true" />
+                  {state}
+                </span>
+              </div>
+              <h1 className="cm-shout-xl">{drink.name}</h1>
+              <p className="cm-data-lg">{formatAbv(drink.abv)} ABV</p>
+            </div>
+            <span className="cm-roundel" aria-hidden="true">
+              <span className="cm-skull" />
+            </span>
+          </div>
+        </section>
+      ) : (
+        // A beer is headed the way its can is: the black label standing on marble, one fact to a line.
+        <section className={`cm-section cm-root cm-marble cm-drinkhead cm-drinkhead--beer${headClass(drink)}`}>
+          <div data-theme="ink" className="cm-canlabel">
+            <span className="cm-logo cm-logo--small" aria-hidden="true" />
+            <div className="cm-canlabel__group">
+              <h1 className="cm-mark-xl">{drink.name}</h1>
+              <ul className="cm-canlabel__lines">
+                <li className="cm-canlabel__line cm-label">{drink.style || "Beer"}</li>
+                <li className="cm-canlabel__line cm-label">{formatAbv(drink.abv)} ABV</li>
+              </ul>
+            </div>
             <span className="cm-mini cm-small">
               <span className={`cm-dot${pouring ? " cm-dot--full" : ""}`} aria-hidden="true" />
               {state}
             </span>
           </div>
-          <h1 className={isSeltzer ? "cm-shout-xl" : "cm-sign-xl"}>{drink.name}</h1>
-          <p className="cm-data-lg">{formatAbv(drink.abv)} ABV</p>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section data-theme="paper" className="cm-section cm-root">
         <div className="cm-wrap cm-split">

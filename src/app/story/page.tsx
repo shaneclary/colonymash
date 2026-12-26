@@ -21,7 +21,7 @@ export default function StoryPage() {
               <span className="cm-label">Our story</span>
               {story.draft ? <Confirm id="story" /> : null}
             </p>
-            <h1 className="cm-sign-xl">{story.title}</h1>
+            <h1 className="cm-mark-xl">{story.title}</h1>
             <p className="cm-lede">{story.lede}</p>
           </div>
           <div className="cm-prose">

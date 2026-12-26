@@ -24,10 +24,10 @@ export function CatalogExplorer({ drinks }: { drinks: Drink[] }) {
     </div>
     <p className="cm-data" role="status">{found.length} releases</p>
     {seltzers.length > 0 && <section className="cm-stack cm-stack--lg cm-stack--fill">
-      <h2 className="cm-sign-lg">Seltzer in color</h2><ul className="cm-cards">{seltzers.map((drink) => <li key={drink.slug}><FlavorCard seltzer={drink} /></li>)}</ul>
+      <h2 className="cm-shout">Seltzer in color</h2><ul className="cm-cards">{seltzers.map((drink) => <li key={drink.slug}><FlavorCard seltzer={drink} /></li>)}</ul>
     </section>}
     {beers.length > 0 && <section className="cm-stack cm-stack--lg cm-stack--fill">
-      <h2 className="cm-sign-lg">Beer in black and white</h2><ul className="cm-order-lines">
+      <h2 className="cm-mark-lg">Beer in black and white</h2><ul className="cm-order-lines">
         {beers.map((beer) => <li className="cm-explore-beer" key={beer.slug}><DrinkChip drink={beer} />
           <Link className="cm-body-strong" href={drinkPath(beer.slug)}>{beer.name}</Link>
           <span className="cm-data">{beer.style} · {formatAbv(beer.abv)}</span></li>)}

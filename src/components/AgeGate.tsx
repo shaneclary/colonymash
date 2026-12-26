@@ -45,10 +45,10 @@ export function AgeGate() {
   };
 
   return (
-    <div data-theme="ink" className="cm-gate-overlay cm-root" role="dialog" aria-modal="true" aria-labelledby="age-question">
-      <div className="cm-gate">
+    <div data-theme="ink" className="cm-gate-overlay cm-marble cm-root" role="dialog" aria-modal="true" aria-labelledby="age-question">
+      <div data-theme="ink" className="cm-canlabel cm-gate">
         <span className="cm-logo cm-logo--gate" role="img" aria-label={`${site.fullName} logo`} />
-        <h2 className="cm-sign-lg" id="age-question">
+        <h2 className="cm-mark-md" id="age-question">
           Are you {site.legalAge} or older?
         </h2>
         <div className="cm-gate__actions">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { drinksOnTap, tapList, type Drink } from "@/content/drinks";
+import { drinksOnTap, rotationPending, tapList, type Drink } from "@/content/drinks";
 import { drinkPath, routes, site } from "@/content/site";
 import { formatAbv } from "@/content/drinks";
 import { selectConfirmedRotation } from "@/lib/rotation";
@@ -11,12 +11,11 @@ import { selectConfirmedRotation } from "@/lib/rotation";
 export function RotationFocus({ compact = false }: { compact?: boolean }) {
   if (!tapList.confirmed) {
     return <div className="cm-rotation-pending">
-      <span className="cm-rotation-pending__eyebrow">CURRENT TAP ROTATION / AWAITING VERIFICATION</span>
-      <h3 className="cm-sign-md">The real tap list comes first.</h3>
-      <p className="cm-body">We're confirming the current pours with the brewery. The older release catalog is still available to explore, but we won't call a historical flavor “on tap” until it's verified.</p>
+      <h3 className="cm-sign-md">{rotationPending.title}</h3>
+      <p className="cm-body">{rotationPending.body}</p>
       <div className="cm-rotation-pending__actions">
-        <a className="cm-btn cm-btn--primary cm-body-strong" href={site.phone.href}>Ask what's pouring</a>
-        <Link className="cm-btn cm-body-strong" href={routes.explore}>Browse past releases</Link>
+        <a className="cm-btn cm-btn--primary cm-body-strong" href={site.phone.href}>Call {site.phone.display}</a>
+        <Link className="cm-btn cm-body-strong" href={routes.explore}>{rotationPending.archiveAction}</Link>
       </div>
     </div>;
   }

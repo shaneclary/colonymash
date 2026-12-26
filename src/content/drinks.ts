@@ -44,6 +44,13 @@ export const tapList = {
   updated: null as string | null,
 };
 
+/** What the rotation says in the brewery's voice until the real list is in. No sample drink is ever shown as pouring. */
+export const rotationPending = {
+  title: "Today's list is not up yet",
+  body: "Call and we will tell you what is on. Every past release is in the archive.",
+  archiveAction: "Past releases",
+};
+
 /** The name the seltzers are listed under on Untappd. Used as a group heading only. See the "seltzer-line" question. */
 export const seltzerLine = "Colony Cabana";
 

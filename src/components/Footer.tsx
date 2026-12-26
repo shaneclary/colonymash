@@ -9,8 +9,10 @@ export function Footer() {
   return (
     <footer data-theme="ink" className="cm-section cm-root">
       <div className="cm-wrap">
-        <div className="cm-footer">
+        <div className="cm-footer__sign">
           <span className="cm-logo cm-logo--footer" role="img" aria-label={`${site.fullName} logo`} />
+        </div>
+        <div className="cm-footer">
           <div className="cm-stack">
             <h2 className="cm-label">Find us</h2>
             <address className="cm-loc__addr cm-body">

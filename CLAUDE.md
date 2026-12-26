@@ -8,6 +8,13 @@ static. Shane Clary is building it for the owners, Erik Knapp and Ethan Krout.
 - **Color is seltzer.** Every seltzer wears its own color, on tap or not (full dot and solid edge when on tap,
   empty ring and dashed edge when not). Everything else, beer included, is black, white or grey. Do not add an
   accent color, a shadow, a gradient or a rounded card.
+- **Black and white is the can.** Marble (`cm-marble`) belongs to black and white only: the home hero, a beer's
+  page, the age gate, the not-found page. Words never sit on marble; they sit on a `cm-canlabel`, the black panel
+  from the can. Seltzer is flat color, never marbled. The roundel (the skull on a black disc) is the one round thing
+  that is not a state, and it only sits on seltzer color.
+- **Titles are in the mark voice** (`cm-mark-*`). A seltzer's name and a seltzer section's title use the wide voice
+  (`cm-shout`). `cm-sign-md` and `cm-sign-sm` are for signs inside cards and pills. The mark, the marble and the
+  mark typeface are stand-ins until the brewery sends its own files: see "The brand layer" in `README.md`.
 - **No invented facts.** The site was built from public listings. Anything the owners have not confirmed gets an
   entry in `src/content/questions.ts` and a `<Confirm id="..." />` beside it. Do not add prices, tasting notes,
   events, policies or quotes that no source supports.

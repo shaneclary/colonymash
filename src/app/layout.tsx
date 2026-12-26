@@ -12,9 +12,19 @@ import { NoticeBanner } from "@/components/NoticeBanner";
 import { ReviewBar } from "@/components/ReviewBar";
 import { site } from "@/content/site";
 import { breweryLd } from "@/lib/seo";
+import { metadataOrigin } from "@/lib/site-origin";
+
+// Share images and canonical links: the brewery's address once live, the host's address while this is a draft.
+const origin = metadataOrigin({
+  siteUrl: site.url,
+  indexable: site.indexable,
+  vercelEnv: process.env.VERCEL_ENV,
+  productionHost: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  deploymentHost: process.env.VERCEL_URL,
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(origin),
   title: { default: `${site.fullName} | Atascadero, CA`, template: `%s | ${site.name}` },
   description: site.description,
   robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
@@ -30,6 +40,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preload" href="/fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {/* Cinzel is not preloaded on purpose. With a second font preload, Safari's engine never finished its
+            font loading on later pages of a visit (document.fonts.ready stayed pending). It loads from the CSS. */}
         {site.ageGateEnabled ? <script dangerouslySetInnerHTML={{ __html: rememberAge }} /> : null}
         {/* Without scripts there is no way to answer the gate, so it stays out of the way. */}
         <noscript>

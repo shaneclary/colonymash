@@ -28,7 +28,7 @@ export default function VisitPage() {
       <section data-theme="ink" className="cm-section cm-root">
         <div className="cm-wrap cm-stack cm-stack--lg">
           <StatusPill fallback={openDays} />
-          <h1 className="cm-sign-xl">Visit</h1>
+          <h1 className="cm-mark-xl">Visit</h1>
           <p className="cm-lede cm-measure">
             {site.address.street}, {site.address.city}. {site.landmark}.
           </p>
@@ -47,7 +47,7 @@ export default function VisitPage() {
         <div className="cm-wrap cm-split">
           <div className="cm-stack cm-stack--fill">
             <div className="cm-section__head">
-              <h2 className="cm-sign-lg" id="visit-hours">
+              <h2 className="cm-mark-lg" id="visit-hours">
                 This week
               </h2>
               <Confirm id="hours" />
@@ -65,7 +65,7 @@ export default function VisitPage() {
 
       <section data-theme="ink" className="cm-section cm-root" aria-labelledby="visit-rules">
         <div className="cm-wrap cm-stack cm-stack--lg cm-stack--fill">
-          <h2 className="cm-sign-lg" id="visit-rules">
+          <h2 className="cm-mark-lg" id="visit-rules">
             Good to know
           </h2>
           <AmenityList />

@@ -81,8 +81,8 @@ export const questions = [
   {
     id: "brand-files",
     ask: "Can you send the logo as a vector file (SVG, AI or PDF), and the can and label art?",
-    assumed: "The skull mark is in place, made from a 447-pixel JPEG. It is soft at large sizes. The site's own typefaces are stand-ins that sit beside the mark and do not copy its lettering.",
-    file: "public/images/logo-mask.png and src/app/icon.png",
+    assumed: "The mark is traced to vector from a 447-pixel JPEG: sharp at any size, but not your original. The marble is drawn new in the manner of the Pilsner can and is not your can art. Titles are set in Cinzel, an open typeface near the logo's lettering and not the same.",
+    file: "public/images/mark-*.svg, public/images/marble-01-*.webp, design/tokens.json (cm-mark) and src/app/icon.png",
   },
   {
     id: "contact",

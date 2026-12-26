@@ -1,6 +1,7 @@
 /* Colony Mash: component styles.
    One rule runs the whole system: color is seltzer. Every seltzer wears its own color.
-   Everything else, beer included, is cm-ink on cm-paper. Sizes come from the type style classes;
+   Everything else, beer included, is cm-ink on cm-paper. Black and white may carry marble, the way the
+   Pilsner can does; color is always flat. Sizes come from the type style classes;
    width (condensed, normal, wide) is set here because the tokens cannot carry it.
    Everything is scoped to .cm-root.
    This file is the style guide's components/bundle.css. Page layout lives in site.css. */
@@ -8,7 +9,9 @@
 .cm-root, .cm-root *, .cm-root *::before, .cm-root *::after { box-sizing: border-box; }
 .cm-root { margin: 0; background: var(--cm-paper); color: var(--cm-ink); font-family: var(--font-cm-text); -webkit-font-smoothing: antialiased; }
 
-/* Three voices, one variable family plus a mono. */
+/* Four voices. Mark is the logo's own lettering, for titles in the black-and-white world.
+   Sign, shout and text are one variable family in three widths. Data is the mono. */
+.cm-mark-xl, .cm-mark-lg, .cm-mark-md, .cm-mark-sm { font-family: var(--font-cm-mark); font-variation-settings: normal; text-transform: uppercase; text-wrap: balance; margin: 0; }
 .cm-sign-xl, .cm-sign-lg, .cm-sign-md, .cm-sign-sm { font-family: var(--font-cm-display); font-variation-settings: "wdth" 75; text-transform: uppercase; margin: 0; }
 .cm-shout-xl, .cm-shout { font-family: var(--font-cm-display); font-variation-settings: "wdth" 125; text-transform: uppercase; margin: 0; }
 .cm-lede, .cm-body, .cm-body-strong, .cm-small, .cm-label { font-family: var(--font-cm-text); font-variation-settings: "wdth" 100; }
@@ -17,7 +20,7 @@
 
 .cm-root :where(a, button, input, select) { font-family: inherit; }
 .cm-root :where(a, button, input, select, summary, [tabindex]):focus-visible { outline: var(--cm-rule) solid var(--cm-ink); outline-offset: var(--cm-rule); }
-.cm-root :where(.cm-loc, .cm-taps, .cm-beer, .cm-flavorcard, .cm-booking, .cm-result, .cm-empty, .cm-event, .cm-gate, .cm-notice, .cm-signup, .cm-photo, .cm-section) :where(p, h1, h2, h3, h4) { margin: 0; }
+.cm-root :where(.cm-loc, .cm-taps, .cm-beer, .cm-flavorcard, .cm-booking, .cm-result, .cm-empty, .cm-event, .cm-gate, .cm-notice, .cm-signup, .cm-photo, .cm-section, .cm-canlabel) :where(p, h1, h2, h3, h4) { margin: 0; }
 .cm-link { color: var(--cm-ink); text-decoration: underline; text-decoration-thickness: var(--cm-rule); text-underline-offset: var(--cm-space-1); }
 .cm-soft { color: var(--cm-ink-soft); }
 .cm-fresh { margin: 0; color: var(--cm-ink-soft); }
@@ -254,12 +257,12 @@ a.cm-tap__beer { text-decoration: underline; text-decoration-thickness: var(--cm
 .cm-photo__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cm-photo--bw img { filter: grayscale(1) contrast(1.1); }
 .cm-photo__slot { display: grid; gap: var(--cm-space-1); justify-items: center; padding: var(--cm-space-4); text-align: center; }
-.cm-photo__frame--empty { background: repeating-linear-gradient(135deg, var(--cm-wash) 0, var(--cm-wash) var(--cm-space-2), var(--cm-paper) var(--cm-space-2), var(--cm-paper) var(--cm-space-4)); }
+/* A shot not taken yet: dashed, like everything else that is not settled. */
+.cm-photo__frame--empty { border-style: dashed; background: var(--cm-wash); }
 .cm-photo__frame[class*="cm-flavor--"] { background: var(--cm-paper); }
 .cm-photo__caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--cm-space-1) var(--cm-space-3); color: var(--cm-ink-soft); }
 
-/* AgeGate */
-.cm-gate { display: grid; gap: var(--cm-space-5); justify-items: start; width: 100%; max-width: 26rem; padding: var(--cm-space-6); border: var(--cm-rule) solid var(--cm-ink); background: var(--cm-paper); }
+/* AgeGate: a CanLabel (see the brand layer below) with two answers on it */
 .cm-gate__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cm-space-3); width: 100%; }
 .cm-gate__fine { color: var(--cm-ink-soft); }
 
@@ -290,3 +293,49 @@ a.cm-tap__beer { text-decoration: underline; text-decoration-thickness: var(--cm
 .cm-update-option input { width: 22px; height: 22px; flex: 0 0 22px; }
 .cm-update-option > span { display: grid; gap: var(--cm-space-1); }
 @media (min-width: 860px) { .cm-order-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } }
+
+
+/* ---------------------------------------------------------------------------------------------
+   The brand layer. Everything below comes off the brewery's own things: the skull on the banner,
+   the black-and-white marble and the black label on the Pilsner can, the row of seltzers in logo glasses.
+   --------------------------------------------------------------------------------------------- */
+
+/* The mark, traced from the brewery's own file and inked in whatever color the text around it is.
+   The lockup is the banner. The skull alone is for small sizes, the way it is on the front windows.
+   The sun cross (the O in COLONY) is the only ornament the site uses.
+   Each file is named in its own rule, never through a custom property: with the files held in variables,
+   the mark failed to paint on about one page in four in Safari's engine. */
+.cm-logo, .cm-skull, .cm-suncross { display: block; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.cm-logo { -webkit-mask-image: url("/images/mark-lockup.svg"); mask-image: url("/images/mark-lockup.svg"); width: var(--cm-space-7); aspect-ratio: 3184 / 3334; }
+.cm-skull { -webkit-mask-image: url("/images/mark-skull.svg"); mask-image: url("/images/mark-skull.svg"); width: var(--cm-space-6); aspect-ratio: 1127 / 1910; }
+.cm-suncross { -webkit-mask-image: url("/images/mark-suncross.svg"); mask-image: url("/images/mark-suncross.svg"); width: var(--cm-space-4); aspect-ratio: 1; }
+
+/* Marble: the black-and-white world's one texture, modeled on the Pilsner can. Two flat tones, hard edges.
+   It is a plain background picture drawn over the section's paper: one file in the site's black, one in its
+   white, so it flips with data-theme and follows a beer's shade.
+   Never on a seltzer's color, and never under text: words sit on a CanLabel. */
+.cm-marble { background: url("/images/marble-01-dark.webp") var(--cm-marble-at, 0 0) / var(--cm-marble-tile) auto repeat, var(--cm-paper); }
+.cm-marble[data-theme="ink"], .cm-marble.cm-shade--4, .cm-marble.cm-shade--5, .cm-marble.cm-shade--6 { background-image: url("/images/marble-01-light.webp"); }
+
+/* CanLabel: the black panel on the can. The mark on top, then one fact to a line, centered.
+   Always black with white type: put data-theme="ink" on it wherever it sits. */
+.cm-canlabel { display: grid; justify-items: center; gap: var(--cm-space-5); width: 100%; max-width: var(--cm-label-max); margin-inline: auto; padding: var(--cm-space-6) var(--cm-space-5); border: var(--cm-rule) solid var(--cm-ink); background: var(--cm-paper); color: var(--cm-ink); text-align: center; }
+.cm-canlabel__group { display: grid; justify-items: center; gap: var(--cm-space-4); width: 100%; }
+.cm-canlabel__lines { display: grid; justify-items: center; gap: var(--cm-space-2); margin: 0; padding: 0; list-style: none; }
+.cm-canlabel__line { letter-spacing: 0.2em; }
+.cm-canlabel__fine { color: var(--cm-ink-soft); text-wrap: balance; }
+.cm-canlabel .cm-statusline, .cm-canlabel .cm-actions { justify-content: center; }
+/* The break between what it is and what to do about it: a hairline with the sun cross in the middle. */
+.cm-canlabel__break { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--cm-space-3); width: 100%; }
+.cm-canlabel__break::before, .cm-canlabel__break::after { content: ""; border-top: var(--cm-rule-thin) solid var(--cm-hairline); }
+
+/* Spectrum: every seltzer side by side and edge to edge, the way they line up on the bar. One stripe each.
+   The roundel is the print on the glass: the skull on a black disc. It is the one round thing that is not a state,
+   and it only ever sits on seltzer color. */
+.cm-spectrum { position: relative; display: flex; height: calc(var(--cm-space-8) * 2.5); border-block: var(--cm-rule) solid var(--cm-on-flavor-dark); }
+.cm-spectrum > * { flex: 1 1 0; }
+/* As a link, the band shows focus inside its own edge, where the ring can be seen against the color. */
+a.cm-spectrum:focus-visible { outline: calc(var(--cm-rule) * 2) solid var(--cm-on-flavor-dark); outline-offset: calc(var(--cm-rule) * -4); }
+.cm-roundel { display: grid; flex: none; place-items: center; width: calc(var(--cm-space-8) * 2); aspect-ratio: 1; border: var(--cm-rule) solid var(--cm-on-flavor-dark); border-radius: var(--cm-radius-pill); background: var(--cm-on-flavor-dark); color: var(--cm-on-flavor-light); outline: var(--cm-rule-thin) solid var(--cm-on-flavor-light); outline-offset: calc(var(--cm-space-2) * -1); }
+.cm-roundel .cm-skull { width: 38%; }
+.cm-spectrum > .cm-roundel { position: absolute; left: 50%; top: 50%; flex: none; transform: translate(-50%, -50%); }

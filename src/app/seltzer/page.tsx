@@ -1,7 +1,10 @@
+import Link from "next/link";
 import { Confirm } from "@/components/Confirm";
 import { FlavorCard } from "@/components/FlavorCard";
 import { Photo } from "@/components/Photo";
+import { Spectrum } from "@/components/Spectrum";
 import { allSeltzers, seltzerLine, seltzerProcess, seltzersPouring, tapList } from "@/content/drinks";
+import { pages } from "@/content/pages";
 import { photos } from "@/content/photos";
 import { routes } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
@@ -14,8 +17,11 @@ export const metadata = pageMeta({
 
 export default function SeltzerPage() {
   const current = tapList.confirmed ? seltzersPouring : [];
+  const { seltzer } = pages;
   return (
     <>
+      <Spectrum />
+
       <section data-theme="paper" className="cm-section cm-root">
         <div className="cm-wrap cm-stack cm-stack--lg cm-stack--fill">
           <div className="cm-pagehead">
@@ -23,13 +29,9 @@ export default function SeltzerPage() {
               <span className="cm-label">{seltzerLine}</span>
               <Confirm id="seltzer-line" />
             </p>
-            <h1 className="cm-shout-xl">Seltzer, in color</h1>
+            <h1 className="cm-shout-xl">{seltzer.title}</h1>
             <p className="cm-lede cm-measure">
-              {allSeltzers.length} cataloged seltzer releases. Current pouring status is published only after brewery verification.
-            </p>
-            <p className="cm-inline cm-body">
-              {seltzerProcess}
-              <Confirm id="process" />
+              {seltzer.lede(allSeltzers.length)} {seltzerProcess} <Confirm id="process" />
             </p>
           </div>
           <Photo slot={photos.flight} eager />
@@ -39,8 +41,8 @@ export default function SeltzerPage() {
       {tapList.confirmed && current.length > 0 && <section data-theme="ink" className="cm-section cm-root" aria-labelledby="seltzer-on">
         <div className="cm-wrap cm-stack cm-stack--lg cm-stack--fill">
           <div className="cm-section__head">
-            <h2 className="cm-sign-lg" id="seltzer-on">
-              Currently pouring
+            <h2 className="cm-shout" id="seltzer-on">
+              {seltzer.onTitle}
             </h2>
             <span className="cm-inline">
               <span className="cm-data">{current.length}</span>
@@ -48,28 +50,33 @@ export default function SeltzerPage() {
             </span>
           </div>
           <ul className="cm-cards">
-            {current.map((seltzer) => (
-              <li key={seltzer.slug}>
-                <FlavorCard seltzer={seltzer} />
+            {current.map((item) => (
+              <li key={item.slug}>
+                <FlavorCard seltzer={item} />
               </li>
             ))}
           </ul>
         </div>
       </section>}
 
-      <section data-theme="paper" className="cm-section cm-root" aria-labelledby="seltzer-off">
+      <section data-theme="paper" className="cm-section cm-root" aria-labelledby="seltzer-all">
         <div className="cm-wrap cm-stack cm-stack--lg cm-stack--fill">
           <div className="cm-section__head">
-            <h2 className="cm-sign-lg" id="seltzer-off">
-              Seltzer release archive
+            <h2 className="cm-shout" id="seltzer-all">
+              {seltzer.allTitle}
             </h2>
             <span className="cm-data">{allSeltzers.length}</span>
           </div>
-          <p className="cm-body">The archive includes historical flavors, not a verified tap list or packaged stock. See the current rotation for brewery-confirmed pours.</p>
+          <p className="cm-body">
+            {seltzer.allNote}{" "}
+            <Link className="cm-link" href={routes.onTap}>
+              {seltzer.allLink}
+            </Link>
+          </p>
           <ul className="cm-cards">
-            {allSeltzers.map((seltzer) => (
-              <li key={seltzer.slug}>
-                <FlavorCard seltzer={seltzer} />
+            {allSeltzers.map((item) => (
+              <li key={item.slug}>
+                <FlavorCard seltzer={item} />
               </li>
             ))}
           </ul>

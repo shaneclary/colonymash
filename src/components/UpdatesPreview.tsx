@@ -10,7 +10,7 @@ export function UpdatesPreview() {
   const [selected, setSelected] = useState<string[]>(["new","returns"]);
   return <div className="cm-stack cm-stack--lg cm-stack--fill cm-measure">
     <span className="cm-inline"><span className="cm-tag cm-tag--dashed cm-label">Preview only</span><Confirm id="sms-consent" /></span>
-    <h2 className="cm-sign-lg">Your updates, your choice.</h2>
+    <h2 className="cm-mark-lg">Your updates, your choice.</h2>
     <p className="cm-body">Choose the kinds of updates you would like. SMS registration is not active until the brewery confirms age verification, messaging compliance, and a provider.</p>
     <fieldset className="cm-stack cm-stack--fill cm-update-fieldset">
       <legend className="cm-body-strong">I'm interested in</legend>

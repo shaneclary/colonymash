@@ -17,8 +17,13 @@ Nothing here is done yet. Work down the list; do not set `NEXT_PUBLIC_INDEXABLE=
 - [ ] Every photo in `src/content/photos.ts` with a `src` has `rightsConfirmed: true`.
 - [ ] The storefront photo is the brewery's own, or Visit SLO CAL has said yes.
 - [ ] The row of seltzers is replaced with the original file. The current one is a crop of a screenshot.
-- [ ] The logo is rebuilt from a vector file. The current mask comes from a 447-pixel JPEG.
-- [ ] A share image (1200 by 630) is added as `src/app/opengraph-image.png`.
+- [ ] The mark files (`public/images/mark-*.svg`) are replaced with the brewery's own vector logo. The current ones
+      are traced from a 447-pixel JPEG: sharp, but not the original.
+- [ ] The marble (`public/images/marble-01-dark.webp` and `-light.webp`) is replaced with the brewery's own can art, or the owners say the
+      stand-in is fine. It was drawn new in the manner of the Pilsner can.
+- [ ] The owners say whether Cinzel is close enough to the logo's lettering, or name the real typeface.
+- [x] A share image (1200 by 630) is added as `src/app/opengraph-image.png`. Rebuild it when the mark or the marble
+      is replaced.
 
 ## Decisions
 

@@ -22,7 +22,7 @@ export default function ConfirmPage() {
       <section data-theme="paper" className="cm-section cm-root">
         <div className="cm-wrap cm-stack cm-stack--lg cm-stack--fill">
           <div className="cm-pagehead">
-            <h1 className="cm-sign-xl">Things to confirm</h1>
+            <h1 className="cm-mark-xl">Things to confirm</h1>
             <p className="cm-lede cm-measure">
               This draft was built from public listings while the old site was down. Each dashed Confirm tag on the site
               points to one of these {questions.length} questions.
@@ -48,7 +48,7 @@ export default function ConfirmPage() {
       <section data-theme="ink" className="cm-section cm-root" aria-labelledby="confirm-photos">
         <div className="cm-wrap cm-stack cm-stack--lg cm-stack--fill">
           <div className="cm-section__head">
-            <h2 className="cm-sign-lg" id="confirm-photos">
+            <h2 className="cm-mark-lg" id="confirm-photos">
               Photos
             </h2>
             <span className="cm-data">

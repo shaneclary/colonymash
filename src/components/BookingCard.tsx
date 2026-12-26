@@ -9,7 +9,7 @@ export function BookingCard({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(booking.emailSubject)}`;
   return (
     <article className="cm-booking">
-      <Heading className={headingLevel === "h1" ? "cm-sign-lg" : "cm-sign-md"}>{booking.title}</Heading>
+      <Heading className={headingLevel === "h1" ? "cm-mark-lg" : "cm-sign-md"}>{booking.title}</Heading>
       <p className="cm-body">{booking.body}</p>
       <dl className="cm-booking__facts">
         {facts.map((fact) => (

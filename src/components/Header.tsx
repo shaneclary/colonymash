@@ -9,8 +9,8 @@ export function Header() {
     <header data-theme="ink" className="cm-root">
       <div className="cm-header cm-wrap">
         <Link className="cm-header__brand cm-brand" href={routes.home}>
-          <span className="cm-logo" aria-hidden="true" />
-          <span className="cm-sign-sm">{site.name}</span>
+          <span className="cm-skull" aria-hidden="true" />
+          <span className="cm-mark-sm">{site.name}</span>
         </Link>
         <nav className="cm-header__navwrap" aria-label="Main">
           <NavLinks />

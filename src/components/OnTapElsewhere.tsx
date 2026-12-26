@@ -10,7 +10,7 @@ export function OnTapElsewhere() {
     <section data-theme="paper" className="cm-section cm-root" aria-labelledby="elsewhere">
       <div className="cm-wrap cm-stack cm-stack--fill">
         <div className="cm-section__head">
-          <h2 className="cm-sign-lg" id="elsewhere">
+          <h2 className="cm-mark-lg" id="elsewhere">
             On tap elsewhere
           </h2>
           <span className="cm-fresh cm-data">Checked {dateLabel(elsewhere.updated)}</span>
