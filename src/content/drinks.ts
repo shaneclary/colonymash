@@ -125,5 +125,9 @@ export const drinksOnTap: Drink[] = [...beersOnTap, ...seltzersOnTap];
 
 export const findDrink = (slug: string) => drinks.find((drink) => drink.slug === slug);
 
+/** The seltzer the brand leads with. Its color is the site's lead color: the middle of the flight and the ground
+ *  of the home page's seltzer section. Shane's call, not yet the owners': see the "lead-seltzer" question. */
+export const leadSeltzer: Seltzer = allSeltzers.find((seltzer) => seltzer.slug === "purple-reign") ?? allSeltzers[0];
+
 /** "6.0%": ABV always to one decimal. */
 export const formatAbv = (abv: number) => `${abv.toFixed(1)}%`;

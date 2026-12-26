@@ -28,3 +28,12 @@ const wheelPosition = (flavor: Flavor): number => {
 export function byFlavorWheel(first: { flavor: Flavor }, second: { flavor: Flavor }): number {
   return wheelPosition(first.flavor) - wheelPosition(second.flavor);
 }
+
+/** The same row, turned around so `item` sits in the middle. The order around the wheel is kept. */
+export function centeredOn<Item>(row: readonly Item[], item: Item): Item[] {
+  const at = row.indexOf(item);
+  if (at === -1) return [...row];
+  const middle = Math.floor(row.length / 2);
+  const start = (at - middle + row.length) % row.length;
+  return [...row.slice(start), ...row.slice(0, start)];
+}

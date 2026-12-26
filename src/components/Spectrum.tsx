@@ -1,15 +1,21 @@
 import Link from "next/link";
-import { allSeltzers } from "@/content/drinks";
+import { allSeltzers, leadSeltzer } from "@/content/drinks";
+import { centeredOn } from "@/lib/flavors";
 
 /**
- * Every seltzer as one flat stripe, red around to berry, edge to edge, with the print from the glass in the middle.
+ * Every seltzer as one flat stripe, in wheel order, edge to edge. The row is turned so the lead seltzer is the wide
+ * stripe in the middle, under the print from the glass.
  * It is a picture of the list, not the list: one link to the seltzer page when `href` is set, decoration when it is not.
  */
 export function Spectrum({ href, label }: { href?: string; label?: string }) {
   const stripes = (
     <>
-      {allSeltzers.map((seltzer) => (
-        <span className={`cm-fill--${seltzer.flavor}`} key={seltzer.slug} aria-hidden="true" />
+      {centeredOn(allSeltzers, leadSeltzer).map((seltzer) => (
+        <span
+          className={`cm-fill--${seltzer.flavor}${seltzer === leadSeltzer ? " cm-spectrum__lead" : ""}`}
+          key={seltzer.slug}
+          aria-hidden="true"
+        />
       ))}
       <span className="cm-roundel" aria-hidden="true">
         <span className="cm-skull" />

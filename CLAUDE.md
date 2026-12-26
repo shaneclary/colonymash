@@ -8,6 +8,9 @@ static. Shane Clary is building it for the owners, Erik Knapp and Ethan Krout.
 - **Color is seltzer.** Every seltzer wears its own color, on tap or not (full dot and solid edge when on tap,
   empty ring and dashed edge when not). Everything else, beer included, is black, white or grey. Do not add an
   accent color, a shadow, a gradient or a rounded card.
+- **Purple leads.** The lead seltzer (`leadSeltzer` in `src/content/drinks.ts`, Purple Reign) gives the site its
+  lead color: the wide middle stripe of the flight and the ground of the home page's seltzer section. It is still
+  a seltzer color on seltzer things. It does not go on beer, the can, buttons or the header.
 - **Black and white is the can.** Marble (`cm-marble`) belongs to black and white only: the home hero, a beer's
   page, the age gate, the not-found page. Words never sit on marble; they sit on a `cm-canlabel`, the black panel
   from the can. Seltzer is flat color, never marbled. Round things that are not a state belong to seltzer

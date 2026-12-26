@@ -334,6 +334,8 @@ a.cm-tap__beer { text-decoration: underline; text-decoration-thickness: var(--cm
    and it only ever sits on seltzer color. */
 .cm-spectrum { position: relative; display: flex; height: calc(var(--cm-space-8) * 2.5); border-block: var(--cm-rule) solid var(--cm-on-flavor-dark); }
 .cm-spectrum > * { flex: 1 1 0; }
+/* The lead seltzer: the wide stripe the roundel sits on. */
+.cm-spectrum > .cm-spectrum__lead { flex-grow: 7; }
 /* The fizz: flat white bubbles rising through the flight, two depths. No gradient and no shadow; each bubble is a
    ring with a dot of glint. The file is named in the rule itself (see the Safari note in README.md). */
 .cm-spectrum { overflow: hidden; }

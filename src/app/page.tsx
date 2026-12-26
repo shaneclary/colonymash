@@ -7,7 +7,7 @@ import { LocationCard } from "@/components/LocationCard";
 import { Photo } from "@/components/Photo";
 import { RotationFocus } from "@/components/RotationFocus";
 import { Spectrum } from "@/components/Spectrum";
-import { allBeers, allSeltzers, seltzerProcess, tapList } from "@/content/drinks";
+import { allBeers, allSeltzers, leadSeltzer, seltzerProcess, tapList } from "@/content/drinks";
 import { home } from "@/content/home";
 import { schedule } from "@/content/hours";
 import { photos } from "@/content/photos";
@@ -69,14 +69,15 @@ export default function HomePage() {
       {/* Color is seltzer: every one of them, side by side. */}
       <Spectrum href={routes.seltzer} label={home.seltzer.bandLabel} />
 
-      <section data-theme="paper" className="cm-section cm-root" aria-labelledby="home-seltzer">
+      {/* The lead seltzer's color is the ground here. */}
+      <section className={`cm-section cm-root cm-flavor--${leadSeltzer.flavor}`} aria-labelledby="home-seltzer">
         <div className="cm-wrap cm-pair">
           <h2 className="cm-shout-xl" id="home-seltzer">
             {home.seltzer.title}
           </h2>
           <div className="cm-stack cm-stack--lg">
             <p className="cm-lede">
-              {home.seltzer.count(allSeltzers.length)} {seltzerProcess} <Confirm id="process" />
+              {home.seltzer.count(allSeltzers.length)} {seltzerProcess} <Confirm id="process" /> <Confirm id="lead-seltzer" />
             </p>
             <Link className="cm-btn cm-btn--primary cm-body-strong" href={routes.seltzer}>
               {home.seltzer.action}

@@ -68,6 +68,9 @@ Everything here comes off the brewery's own things: the banner, the Pilsner can,
   roundel on it (the skull on a black disc) is the print from the glass. Flat white bubbles (`public/images/bubbles.svg`) rise
   through the stripes in two layers and hold still for a visitor who asks for reduced motion. The roundel and the
   bubbles are the only round things that are not a state, and they only sit on seltzer color.
+- **Purple leads.** `leadSeltzer` (Purple Reign) is the wide stripe in the middle of the flight, and its color is
+  the ground of the home page's seltzer section. The row of stripes is turned with `centeredOn` so the wheel order
+  holds on both sides. Change the lead in `src/content/drinks.ts` and both follow.
 - **Titles** are set in the mark voice. A seltzer's name, and the title of a seltzer section, stay in the wide voice.
 
 | File | What it is | Where it came from |
