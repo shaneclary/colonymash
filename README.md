@@ -65,8 +65,9 @@ Everything here comes off the brewery's own things: the banner, the Pilsner can,
   `cm-canlabel`, the black panel from the can, with the mark on top and one fact to a line. The home hero, a beer's
   page, the age gate and the not-found page are all the can.
 - **The flight.** Seltzer is flat color, never marbled. `Spectrum` is every seltzer as one stripe, edge to edge. The
-  roundel on it (the skull on a black disc) is the print from the glass. It is the one round thing that is not a
-  state, and it only sits on seltzer color.
+  roundel on it (the skull on a black disc) is the print from the glass. Flat white bubbles (`public/images/bubbles.svg`) rise
+  through the stripes in two layers and hold still for a visitor who asks for reduced motion. The roundel and the
+  bubbles are the only round things that are not a state, and they only sit on seltzer color.
 - **Titles** are set in the mark voice. A seltzer's name, and the title of a seltzer section, stay in the wide voice.
 
 | File | What it is | Where it came from |

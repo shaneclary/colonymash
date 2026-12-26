@@ -334,8 +334,16 @@ a.cm-tap__beer { text-decoration: underline; text-decoration-thickness: var(--cm
    and it only ever sits on seltzer color. */
 .cm-spectrum { position: relative; display: flex; height: calc(var(--cm-space-8) * 2.5); border-block: var(--cm-rule) solid var(--cm-on-flavor-dark); }
 .cm-spectrum > * { flex: 1 1 0; }
+/* The fizz: flat white bubbles rising through the flight, two depths. No gradient and no shadow; each bubble is a
+   ring with a dot of glint. The file is named in the rule itself (see the Safari note in README.md). */
+.cm-spectrum { overflow: hidden; }
+.cm-spectrum::before, .cm-spectrum::after { content: ""; position: absolute; left: 0; right: 0; top: 0; flex: none; background: var(--cm-on-flavor-light); -webkit-mask-image: url("/images/bubbles.svg"); mask-image: url("/images/bubbles.svg"); -webkit-mask-repeat: repeat; mask-repeat: repeat; pointer-events: none; will-change: transform; }
+.cm-spectrum::before { --cm-fizz-rise: calc(var(--cm-space-8) * 4.5); height: calc(100% + var(--cm-fizz-rise)); -webkit-mask-size: calc(var(--cm-space-8) * 3) var(--cm-fizz-rise); mask-size: calc(var(--cm-space-8) * 3) var(--cm-fizz-rise); -webkit-mask-position: calc(var(--cm-space-8) * 1.4) 0; mask-position: calc(var(--cm-space-8) * 1.4) 0; opacity: .7; animation: cm-fizz 17s linear infinite; }
+.cm-spectrum::after { --cm-fizz-rise: calc(var(--cm-space-8) * 7.5); height: calc(100% + var(--cm-fizz-rise)); -webkit-mask-size: calc(var(--cm-space-8) * 5) var(--cm-fizz-rise); mask-size: calc(var(--cm-space-8) * 5) var(--cm-fizz-rise); animation: cm-fizz 11s linear infinite; }
+@keyframes cm-fizz { to { transform: translateY(calc(var(--cm-fizz-rise) * -1)); } }
+@media (prefers-reduced-motion: reduce) { .cm-spectrum::before, .cm-spectrum::after { animation: none; } }
 /* As a link, the band shows focus inside its own edge, where the ring can be seen against the color. */
 a.cm-spectrum:focus-visible { outline: calc(var(--cm-rule) * 2) solid var(--cm-on-flavor-dark); outline-offset: calc(var(--cm-rule) * -4); }
 .cm-roundel { display: grid; flex: none; place-items: center; width: calc(var(--cm-space-8) * 2); aspect-ratio: 1; border: var(--cm-rule) solid var(--cm-on-flavor-dark); border-radius: var(--cm-radius-pill); background: var(--cm-on-flavor-dark); color: var(--cm-on-flavor-light); outline: var(--cm-rule-thin) solid var(--cm-on-flavor-light); outline-offset: calc(var(--cm-space-2) * -1); }
 .cm-roundel .cm-skull { width: 38%; }
-.cm-spectrum > .cm-roundel { position: absolute; left: 50%; top: 50%; flex: none; transform: translate(-50%, -50%); }
+.cm-spectrum > .cm-roundel { position: absolute; z-index: 1; left: 50%; top: 50%; flex: none; transform: translate(-50%, -50%); }

@@ -10,8 +10,9 @@ static. Shane Clary is building it for the owners, Erik Knapp and Ethan Krout.
   accent color, a shadow, a gradient or a rounded card.
 - **Black and white is the can.** Marble (`cm-marble`) belongs to black and white only: the home hero, a beer's
   page, the age gate, the not-found page. Words never sit on marble; they sit on a `cm-canlabel`, the black panel
-  from the can. Seltzer is flat color, never marbled. The roundel (the skull on a black disc) is the one round thing
-  that is not a state, and it only sits on seltzer color.
+  from the can. Seltzer is flat color, never marbled. Round things that are not a state belong to seltzer
+  color only: the roundel (the skull on a black disc) and the fizz, the flat white bubbles that rise through the
+  flight (`cm-spectrum`). Bubbles are flat rings and dots, never shaded.
 - **Titles are in the mark voice** (`cm-mark-*`). A seltzer's name and a seltzer section's title use the wide voice
   (`cm-shout`). `cm-sign-md` and `cm-sign-sm` are for signs inside cards and pills. The mark, the marble and the
   mark typeface are stand-ins until the brewery sends its own files: see "The brand layer" in `README.md`.
