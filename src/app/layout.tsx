@@ -30,7 +30,8 @@ export const metadata: Metadata = {
   robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0a0a" };
+// "only light" tells the browser and dark-mode tools that these colors are final.
+export const viewport: Viewport = { themeColor: "#0a0a0a", colorScheme: "only light" };
 
 // Runs before the page paints: a visitor who already said they are of age never sees the gate flash.
 const rememberAge = `try{var t=Number(localStorage.getItem("cm-age-ok"));if(t&&Date.now()-t<${site.ageGateDays}*864e5)document.documentElement.classList.add("cm-age-ok")}catch(e){}`;
@@ -39,6 +40,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* The site sets its own black and white. This asks Dark Reader not to recolor it: on a phone with a
+            dark-mode extension the white logo, the white buttons and the pale seltzers were all darkened. */}
+        <meta name="darkreader-lock" />
         <link rel="preload" href="/fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* Cinzel is not preloaded on purpose. With a second font preload, Safari's engine never finished its
             font loading on later pages of a visit (document.fonts.ready stayed pending). It loads from the CSS. */}
