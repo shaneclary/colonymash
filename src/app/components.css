@@ -346,12 +346,14 @@ a.cm-tap__beer { text-decoration: underline; text-decoration-thickness: var(--cm
   height: calc(100% + var(--cm-rise));
   pointer-events: none;
   background: var(--cm-on-flavor-light);
-  -webkit-mask: var(--cm-tile) center top / auto var(--cm-rise) repeat;
-  mask: var(--cm-tile) center top / auto var(--cm-rise) repeat;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+  -webkit-mask-size: auto var(--cm-rise);
+  mask-size: auto var(--cm-rise);
 }
-.cm-spectrum::before { --cm-tile: url("/images/bubbles-fine.svg"); opacity: .58; }
-.cm-spectrum__fizz { --cm-tile: url("/images/bubbles-mid.svg"); opacity: .84; }
-.cm-spectrum::after { --cm-tile: url("/images/bubbles.svg"); }
+.cm-spectrum::before { -webkit-mask-image: url("/images/bubbles-fine.svg"); mask-image: url("/images/bubbles-fine.svg"); opacity: .58; }
+.cm-spectrum__fizz { -webkit-mask-image: url("/images/bubbles-mid.svg"); mask-image: url("/images/bubbles-mid.svg"); opacity: .84; }
+.cm-spectrum::after { -webkit-mask-image: url("/images/bubbles.svg"); mask-image: url("/images/bubbles.svg"); }
 @media (prefers-reduced-motion: no-preference) {
   .cm-spectrum::before { animation: cm-fine 13s linear infinite; }
   .cm-spectrum__fizz { animation: cm-mid 8s linear infinite; }
