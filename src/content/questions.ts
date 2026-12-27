@@ -31,12 +31,6 @@ export const questions = [
     file: "src/content/drinks.ts",
   },
   {
-    id: "lead-seltzer",
-    ask: "Is Purple Reign the seltzer you lead with, and is purple the right lead color for the site?",
-    assumed: "Shane's call in December 2026. Purple sits in the middle of the seltzer band and behind the home page's seltzer section. No source says it is your best seller, and the site does not claim that.",
-    file: "src/content/drinks.ts",
-  },
-  {
     id: "process",
     ask: "Are the seltzers still fermented on fruit with no back-sweetening?",
     assumed: "A 2020 New Times article described them that way. ABVs now run from 6.0% to 8.5%.",

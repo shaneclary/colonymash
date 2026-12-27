@@ -77,7 +77,7 @@ export default function HomePage() {
           </h2>
           <div className="cm-stack cm-stack--lg">
             <p className="cm-lede">
-              {home.seltzer.count(allSeltzers.length)} {seltzerProcess} <Confirm id="process" /> <Confirm id="lead-seltzer" />
+              {home.seltzer.count(allSeltzers.length)} {seltzerProcess} <Confirm id="process" />
             </p>
             <Link className="cm-btn cm-btn--primary cm-body-strong" href={routes.seltzer}>
               {home.seltzer.action}
