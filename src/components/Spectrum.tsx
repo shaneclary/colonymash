@@ -17,6 +17,7 @@ export function Spectrum({ href, label }: { href?: string; label?: string }) {
           aria-hidden="true"
         />
       ))}
+      <span className="cm-spectrum__fizz" aria-hidden="true" />
       <span className="cm-roundel" aria-hidden="true">
         <span className="cm-skull" />
       </span>
